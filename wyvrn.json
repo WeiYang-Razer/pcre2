@@ -1,0 +1,30 @@
+{
+  "name": "pcre2",
+  "version": "10.47.0.0",
+  "schemaVersion": 2,
+  "kind": "StaticLib",
+  "description": "Perl Compatible Regular Expressions (PCRE2)",
+  "dependencies": {},
+  "build": {
+    "system": "cmake",
+    "configs": [
+      "Debug",
+      "Release",
+      "RelWithDebInfo",
+      "MinSizeRel"
+    ],
+    "configure": [
+      "-DBUILD_SHARED_LIBS=OFF",
+      "-DBUILD_STATIC_LIBS=ON",
+      "-DPCRE2_BUILD_PCRE2_8=ON",
+      "-DPCRE2_BUILD_PCRE2_16=ON",
+      "-DPCRE2_BUILD_PCRE2_32=ON",
+      "-DPCRE2_BUILD_PCRE2GREP=OFF",
+      "-DPCRE2_BUILD_TESTS=OFF",
+      "-DCMAKE_DEBUG_POSTFIX=d",
+      "-DCMAKE_RELWITHDEBINFO_POSTFIX=rd",
+      "-DCMAKE_MINSIZEREL_POSTFIX=msr"
+    ],
+    "installDir": "install"
+  }
+}
