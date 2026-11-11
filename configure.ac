@@ -9,15 +9,15 @@ dnl The PCRE2_PRERELEASE feature is for identifying release candidates. It might
 dnl be defined as -RC2, for example. For real releases, it should be empty.
 
 m4_define(pcre2_major, [10])
-m4_define(pcre2_minor, [48])
-m4_define(pcre2_prerelease, [-DEV])
-m4_define(pcre2_date, [2025-10-21])
+m4_define(pcre2_minor, [49])
+m4_define(pcre2_prerelease, [])
+m4_define(pcre2_date, [2026-09-28])
 
 # Libtool shared library interface versions (current:revision:age)
-m4_define(libpcre2_8_version,     [15:0:15])
-m4_define(libpcre2_16_version,    [15:0:15])
-m4_define(libpcre2_32_version,    [15:0:15])
-m4_define(libpcre2_posix_version, [3:7:0])
+m4_define(libpcre2_8_version,     [16:1:16])
+m4_define(libpcre2_16_version,    [16:1:16])
+m4_define(libpcre2_32_version,    [16:1:16])
+m4_define(libpcre2_posix_version, [3:9:0])
 
 # NOTE: The CMakeLists.txt file searches for the above variables in the first
 # 50 lines of this file. Please update that if the variables above are moved.
@@ -627,7 +627,7 @@ AC_TYPE_SIZE_T
 
 # Checks for library functions.
 
-AC_CHECK_FUNCS(memfd_create mkostemp secure_getenv)
+AC_CHECK_FUNCS(memfd_create mkostemp secure_getenv setrlimit)
 AC_MSG_CHECKING([for realpath])
 AC_LINK_IFELSE([AC_LANG_PROGRAM([[
 #include <stdlib.h>

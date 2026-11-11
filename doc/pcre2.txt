@@ -189,7 +189,7 @@ REVISION
        Copyright (c) 1997-2021 University of Cambridge.
 
 
-PCRE2 10.48-DEV                22 February 2025                       PCRE2(3)
+PCRE2 10.49                    22 February 2025                       PCRE2(3)
 ------------------------------------------------------------------------------
 
 
@@ -4436,11 +4436,11 @@ AUTHOR
 
 REVISION
 
-       Last updated: 29 October 2025
+       Last updated: 08 December 2025
        Copyright (c) 1997-2024 University of Cambridge.
 
 
-PCRE2 10.48-DEV                 29 October 2025                    PCRE2API(3)
+PCRE2 10.49                    08 December 2025                    PCRE2API(3)
 ------------------------------------------------------------------------------
 
 
@@ -5087,7 +5087,7 @@ REVISION
        Copyright (c) 1997-2024 University of Cambridge.
 
 
-PCRE2 10.48-DEV                 17 October 2025                  PCRE2BUILD(3)
+PCRE2 10.49                     17 October 2025                  PCRE2BUILD(3)
 ------------------------------------------------------------------------------
 
 
@@ -5520,7 +5520,7 @@ REVISION
        Copyright (c) 1997-2024 University of Cambridge.
 
 
-PCRE2 10.48-DEV                26 February 2025                PCRE2CALLOUT(3)
+PCRE2 10.49                    26 February 2025                PCRE2CALLOUT(3)
 ------------------------------------------------------------------------------
 
 
@@ -5779,7 +5779,7 @@ REVISION
        Copyright (c) 1997-2024 University of Cambridge.
 
 
-PCRE2 10.48-DEV                  02 June 2025                   PCRE2COMPAT(3)
+PCRE2 10.49                      02 June 2025                   PCRE2COMPAT(3)
 ------------------------------------------------------------------------------
 
 
@@ -6194,11 +6194,11 @@ JIT FAST PATH API
        The  fast  path  function is called pcre2_jit_match(), and it takes ex-
        actly the same arguments as pcre2_match(). However, the subject  string
        must  be  specified  with  a  length; PCRE2_ZERO_TERMINATED is not sup-
-       ported.  Unsupported  option  bits  (for  example,  PCRE2_ANCHORED  and
-       PCRE2_ENDANCHORED)  are ignored, as is the PCRE2_NO_JIT option. The re-
-       turn values are also the same  as  for  pcre2_match(),  plus  PCRE2_ER-
-       ROR_JIT_BADOPTION if a matching mode (partial or complete) is requested
-       that was not compiled.
+       ported. Unsupported option bits (for example, PCRE2_ANCHORED, PCRE2_EN-
+       DANCHORED, and  PCRE2_COPY_MATCHED_SUBJECT)  are  ignored,  as  is  the
+       PCRE2_NO_JIT  option.  The  return  values  are  also  the  same as for
+       pcre2_match(), plus PCRE2_ERROR_JIT_BADOPTION if a matching mode  (par-
+       tial or complete) is requested that was not compiled.
 
        When  you call pcre2_match(), as well as testing for invalid options, a
        number of other sanity checks are performed on the arguments. For exam-
@@ -6230,11 +6230,11 @@ AUTHOR
 
 REVISION
 
-       Last updated: 22 August 2024
+       Last updated: 08 August 2026
        Copyright (c) 1997-2024 University of Cambridge.
 
 
-PCRE2 10.48-DEV                 22 August 2024                     PCRE2JIT(3)
+PCRE2 10.49                     08 August 2026                     PCRE2JIT(3)
 ------------------------------------------------------------------------------
 
 
@@ -6319,7 +6319,7 @@ REVISION
        Copyright (c) 1997-2023 University of Cambridge.
 
 
-PCRE2 10.48-DEV                03 September 2025                PCRE2LIMITS(3)
+PCRE2 10.49                    03 September 2025                PCRE2LIMITS(3)
 ------------------------------------------------------------------------------
 
 
@@ -6552,7 +6552,7 @@ REVISION
        Copyright (c) 1997-2024 University of Cambridge.
 
 
-PCRE2 10.48-DEV                22 February 2025               PCRE2MATCHING(3)
+PCRE2 10.49                    22 February 2025               PCRE2MATCHING(3)
 ------------------------------------------------------------------------------
 
 
@@ -6921,6 +6921,20 @@ MULTI-SEGMENT MATCHING WITH pcre2_dfa_match()
        on the second buffer, you can then try a new match starting  at  offset
        n+1 in the first buffer.
 
+       Therefore,  PCRE2_DFA_RESTART  does not remove the need to keep earlier
+       subject data. In order to perform a bumpalong and continue matching  at
+       the  next character, all subject data from the current match start must
+       be retained, together with enough preceding data  to  satisfy  the  re-
+       quirements   of   lookbehind  assertions  (remembering  as  above  that
+       PCRE2_INFO_MAXLOOKBEHIND only describes the  buffer  requirement  of  a
+       single  lookbehind,  and  nested lookbehinds can read back further from
+       the  match  start).  This  makes  streaming  match   processing   using
+       PCRE2_DFA_RESTART  challenging, and the application cannot easily set a
+       bound on the number of chunks to buffer.  For  multi-segment  searching
+       that is intended to produce the same result as searching the whole sub-
+       ject,  it is usually simpler to avoid PCRE2_DFA_RESTART and run a fresh
+       match, using either matching function, over the retained text.
+
 
 AUTHOR
 
@@ -6931,11 +6945,11 @@ AUTHOR
 
 REVISION
 
-       Last updated: 27 November 2024
+       Last updated: 16 August 2026
        Copyright (c) 1997-2019 University of Cambridge.
 
 
-PCRE2 10.48-DEV                27 November 2024                PCRE2PARTIAL(3)
+PCRE2 10.49                     16 August 2026                 PCRE2PARTIAL(3)
 ------------------------------------------------------------------------------
 
 
@@ -10800,11 +10814,11 @@ AUTHOR
 
 REVISION
 
-       Last updated: 03 September 2025
+       Last updated: 25 October 2025
        Copyright (c) 1997-2024 University of Cambridge.
 
 
-PCRE2 10.48-DEV                03 September 2025               PCRE2PATTERN(3)
+PCRE2 10.49                     25 October 2025                PCRE2PATTERN(3)
 ------------------------------------------------------------------------------
 
 
@@ -11059,7 +11073,7 @@ REVISION
        Copyright (c) 1997-2022 University of Cambridge.
 
 
-PCRE2 10.48-DEV                06 December 2022                PCRE2PERFORM(3)
+PCRE2 10.49                    06 December 2022                PCRE2PERFORM(3)
 ------------------------------------------------------------------------------
 
 
@@ -11417,7 +11431,7 @@ REVISION
        Copyright (c) 1997-2024 University of Cambridge.
 
 
-PCRE2 10.48-DEV                27 November 2024                  PCRE2POSIX(3)
+PCRE2 10.49                    27 November 2024                  PCRE2POSIX(3)
 ------------------------------------------------------------------------------
 
 
@@ -11511,7 +11525,7 @@ REVISION
        Copyright (c) 1997-2016 University of Cambridge.
 
 
-PCRE2 10.48-DEV                28 February 2025                 PCRE2SAMPLE(3)
+PCRE2 10.49                    28 February 2025                 PCRE2SAMPLE(3)
 ------------------------------------------------------------------------------
 PCRE2SERIALIZE(3)          Library Functions Manual          PCRE2SERIALIZE(3)
 
@@ -11702,7 +11716,7 @@ REVISION
        Copyright (c) 1997-2018 University of Cambridge.
 
 
-PCRE2 10.48-DEV                 19 January 2024              PCRE2SERIALIZE(3)
+PCRE2 10.49                     19 January 2024              PCRE2SERIALIZE(3)
 ------------------------------------------------------------------------------
 
 
@@ -12434,7 +12448,7 @@ REVISION
        Copyright (c) 1997-2024 University of Cambridge.
 
 
-PCRE2 10.48-DEV                 14 October 2025                 PCRE2SYNTAX(3)
+PCRE2 10.49                     14 October 2025                 PCRE2SYNTAX(3)
 ------------------------------------------------------------------------------
 
 
@@ -12929,7 +12943,7 @@ REVISION
        Copyright (c) 1997-2024 University of Cambridge.
 
 
-PCRE2 10.48-DEV                27 November 2024                PCRE2UNICODE(3)
+PCRE2 10.49                    27 November 2024                PCRE2UNICODE(3)
 ------------------------------------------------------------------------------
 
 
